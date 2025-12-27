@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="title">Анонимный выбор</div>
+        <div class="subtitle">
+            Сравнение {{ round }} из {{ max_rounds }}<br>
+            Выберите вариант, который нравится больше
+        </div>
+
+        <div class="choices">
+            <a href="{{ url_for('choose', winner=a.id, loser=b.id) }}" class="choice">
+                <div class="photo">Фото</div>
+            </a>
+
+            <a href="{{ url_for('choose', winner=b.id, loser=a.id) }}" class="choice">
+                <div class="photo">Фото</div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

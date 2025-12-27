@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="title">Рейтинг по результатам сравнений</div>
+
+        <ul style="list-style:none; padding:0;">
+            {% for g in girls %}
+            <li style="margin:10px 0;">
+                Участник #{{ g.id }} — {{ g.wins }} побед
+            </li>
+            {% endfor %}
+        </ul>
+
+        <a href="{{ url_for('reset') }}">
+            <button class="vote-btn">Пройти заново</button>
+        </a>
+    </div>
+</div>
+{% endblock %}
